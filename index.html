@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            🎓 Smart Campus
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#events">Events</a>
+            <a href="#clubs">Clubs</a>
+            <a href="#services">Services</a>
+        </nav>
+
+        <button id="themeToggle" aria-label="Switch to dark mode">
+            🌙 Dark Mode
+        </button>
+    </header>
+
+    <!-- Welcome Section -->
+    <main id="home">
+
+        <section class="welcome">
+            <h1>Welcome to Smart Campus Dashboard</h1>
+            <p>
+                Stay updated with campus events, clubs,
+                announcements and services.
+            </p>
+        </section>
+
+        <!-- Dashboard Cards -->
+        <section class="dashboard">
+
+            <!-- Campus Events -->
+            <div class="card" id="events">
+                <h2>📅 Campus Events</h2>
+                <p>Explore upcoming university events.</p>
+
+                <ul>
+                    <li>Technical Fest - December 12</li>
+                    <li>Workshop - December 16</li>
+                    <li>Sports Meet - December 20</li>
+                </ul>
+
+                <button onclick="showMessage('Campus Events')">
+                    View Events
+                </button>
+            </div>
+
+            <!-- Student Clubs -->
+            <div class="card" id="clubs">
+                <h2>🎨 Student Clubs</h2>
+                <p>Join clubs and develop your skills.</p>
+
+                <ul>
+                    <li>Technical Club</li>
+                    <li>Photography Club</li>
+                    <li>Music Club</li>
+                </ul>
+
+                <button onclick="showMessage('Student Clubs')">
+                    Explore Clubs
+                </button>
+            </div>
+
+            <!-- Announcements -->
+            <div class="card announcement">
+                <h2>📢 Announcements</h2>
+                <p>Latest university notifications.</p>
+
+                <ul>
+                    <li>Exam timetable released</li>
+                    <li>Library hours updated</li>
+                    <li>Registration starts soon</li>
+                </ul>
+
+                <button onclick="showMessage('Announcements')">
+                    Read More
+                </button>
+            </div>
+
+            <!-- Campus Services -->
+            <div class="card" id="services">
+                <h2>🏫 Campus Services</h2>
+                <p>Access important campus facilities.</p>
+
+                <ul>
+                    <li>Library</li>
+                    <li>Transportation</li>
+                    <li>Student Help Desk</li>
+                </ul>
+
+                <button onclick="showMessage('Campus Services')">
+                    View Services
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Smart Campus Dashboard | University Portal</p>
+    </footer>
+
+</body>
+</html>

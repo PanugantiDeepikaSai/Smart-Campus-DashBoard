@@ -1,0 +1,237 @@
+
+/* CSS Variables - Design Tokens */
+:root {
+    --primary-color: #3157c8;
+    --bg-color: #f4f6fc;
+    --card-bg: #ffffff;
+    --text-color: #222b45;
+    --border-color: #dce2ef;
+    --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --spacing: 20px;
+}
+
+/* Dark Mode Variables */
+:root[data-theme="dark"] {
+    --primary-color: #9aafff;
+    --bg-color: #111827;
+    --card-bg: #1c2638;
+    --text-color: #ffffff;
+    --border-color: #344158;
+    --shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* General Styling */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 30px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.3s;
+}
+
+/* Logo */
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+/* Buttons */
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    opacity: 0.85;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 4px;
+}
+
+/* Welcome Section */
+.welcome {
+    text-align: center;
+    padding: 45px 20px 65px;
+}
+
+.welcome h1 {
+    color: var(--primary-color);
+    font-size: 36px;
+}
+
+.welcome p {
+    font-size: 18px;
+}
+
+/* Dashboard Layout */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing);
+    padding: 20px 40px;
+    container-type: inline-size;
+    container-name: dashboard;
+}
+
+/* Dashboard Cards */
+.card {
+    background: var(--card-bg);
+    color: var(--text-color);
+    padding: 28px;
+    border: 1px solid var(--border-color);
+    border-top: 5px solid var(--primary-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s,
+                background 0.3s, color 0.3s;
+    animation: appear 0.7s ease both;
+}
+
+/* Card Hover Effect */
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Card Heading */
+.card h2 {
+    color: var(--primary-color);
+}
+
+/* :has() Selector */
+.card:has(ul) {
+    border-top-color: var(--primary-color);
+}
+
+.card.announcement:has(li) {
+    border-top-color: orange;
+}
+
+/* Card List */
+.card ul {
+    line-height: 1.5;
+    padding-left: 25px;
+}
+
+/* Card Buttons */
+.card button {
+    margin-top: 12px;
+}
+
+/* Container Query */
+@container dashboard (max-width: 600px) {
+    .card {
+        padding: 18px;
+    }
+
+    .card h2 {
+        font-size: 19px;
+    }
+}
+
+/* Entrance Animation */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    border-top: 1px solid var(--border-color);
+}
+
+/* Responsive Design */
+@media (max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .welcome h1 {
+        font-size: 26px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
